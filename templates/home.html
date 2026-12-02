@@ -1,9 +1,152 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Home Page</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO LIST - Home</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .form-control {
+            padding: 1.375rem .75rem !important;
+        }
+
+        .task-container {
+            height: 450px;
+            overflow-y: auto;
+        }
+
+        .task-form {
+            position: fixed;
+            bottom: 30px;
+            width: 45%;
+        }
+    </style>
 </head>
+
 <body>
-    <h2>This is home page</h2>
+
+<div class="container">
+
+    <h3 class="pt-5 text-center text-primary">Django ToDo App</h3>
+
+    <div class="row">
+
+        <!-- Pending Tasks -->
+        <div class="col-md-7 col-lg-7 task-container">
+
+            <h4>My Day</h4>
+            <p class="text-muted">{% now "jS F Y" %}</p>
+
+            {% for task in tasks %}
+
+            <div class="card m-1 shadow-sm">
+                <div class="card-body">
+
+                    {{ task.task }}
+
+                    <span style="position:relative; float:right;">
+
+                        <a class="btn btn-success">
+                            <i class="fa fa-check"></i> Mark as Done
+                        </a>
+
+                        <a class="btn btn-danger">
+                            <i class="fa fa-trash"></i>
+                        </a>
+
+                        <a class="btn btn-primary">
+                            <i class="fa fa-pencil"></i>
+                        </a>
+
+                    </span>
+
+                </div>
+            </div>
+
+            {% empty %}
+
+            <p class="text-muted">No tasks available</p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Completed Tasks -->
+        <div class="col-md-5 col-lg-5">
+
+            <h5>Completed Tasks</h5>
+
+            {% for task in completed_tasks %}
+
+            <div class="card m-1 shadow-sm">
+                <div class="card-body text-success">
+                    <i class="fa fa-check-circle"></i>
+                    <del>{{ task.task }}</del>
+                </div>
+            </div>
+
+            {% empty %}
+
+            <p class="text-muted">No completed tasks</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- Add Task Form -->
+    <div class="row">
+
+        <div class="col-md-6 col-lg-6 p-0 task-form">
+
+            <form action="{% url 'addTask' %}" method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <span style="display:flex;">
+
+                        <input type="text"
+                               name="task"
+                               class="form-control"
+                               placeholder="Add a task"
+                               required>
+
+                        <button type="submit"
+                                class="btn btn-primary"
+                                style="width:200px;">
+
+                            <i class="fa fa-plus"></i> Add
+
+                        </button>
+
+                    </span>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
